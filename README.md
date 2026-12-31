@@ -97,10 +97,30 @@ index=lab_security EventCode=4625
 | sort - failed_attempts
 ```
 <img width="1917" height="862" alt="image" src="https://github.com/user-attachments/assets/fe74bed9-1910-46a6-9a84-6801cde29b75" />
+Save it as New Dashboard and give it a dashboard and panel title
 Panel 2 — Local Account Created (4720):
 ```
 index=lab_security EventCode=4720
 | table _time, host, SubjectUserName, TargetUserName
 | sort - _time
 ```
+<img width="1917" height="915" alt="Panel 2 Log" src="https://github.com/user-attachments/assets/a3e711ad-4995-4803-9ed3-569a1f19f440" />
+Panel 3 — Local Account Deleted (4726):
+```
+index=lab_security EventCode=4726
+| table _time, host, SubjectUserName, TargetUserName
+| sort - _time
+```
+<img width="1917" height="927" alt="Panel 3 Log" src="https://github.com/user-attachments/assets/f035bb50-9a4b-416c-9bf7-8b5c7a780612" />
+
+## View SOC Log Monitoring
+Go to the Dashboard and view the logs there all together
+
+<img width="1917" height="925" alt="SOC Monitoring" src="https://github.com/user-attachments/assets/77bd5e0d-8780-45c9-a808-4ca68e3ace10" />
+
+
+
+
+
+
 
