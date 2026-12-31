@@ -24,7 +24,7 @@ A local blue-team SIEM lab built with Splunk Enterprise on a Windows host to ing
 
 | Event ID | Activity | Query File | Description |
 | :--- | :--- | :--- | :--- |
-| `4625` | Failed logon burst | `queries/01_failed_logons.spl` | Counts failed logons per account and source address, alerting at 3 or more attempts. |
+| `4625` | Failed logon burst | `queries/01_failed_logons.spl` | Counts failed logons per account and source address, alerting at 2 or more attempts. |
 | `4720` | Local account created | `queries/02_account_created.spl` | Lists newly created local accounts with timestamp, host, creator, and target user. |
 | `4726` | Local account deleted | `queries/03_account_deleted.spl` | Tracks removed local accounts to confirm cleanup or flag unauthorized deletion. |
 
@@ -79,13 +79,13 @@ In the left sidebar in the Apps category, choose Search & Reporting.
 <img width="1682" height="927" alt="image" src="https://github.com/user-attachments/assets/cce3f7a3-c6d1-40bc-b6d9-e4f40cfea398" />
 In the time picker change last 24 hours to last 15 minutes
 <img width="875" height="661" alt="image" src="https://github.com/user-attachments/assets/0c0b5a86-a476-4a6f-93ad-d14210cfb607" />
-Paste this command in the serach bar
+Paste this command in the search bar
 ```
 index=lab_security EventCode IN (4625, 4720, 4726)
 | stats count by EventCode
 ```
 <img width="546" height="131" alt="image" src="https://github.com/user-attachments/assets/9fdf76ac-2200-4d5d-a39c-fd4a21fe3b29" />
-After clicking the serach icon, you should see the 3 eventcodes 
+After clicking the search icon, you should see the 3 eventcodes 
 <img width="1917" height="925" alt="image" src="https://github.com/user-attachments/assets/c843d8a5-41d1-4b41-9e0f-190401fb5844" />
 
 ### Step 4: Build the 3 Dashboard Panels
@@ -116,12 +116,16 @@ index=lab_security EventCode=4726
 ```
 <img width="1917" height="927" alt="Panel 3 Log" src="https://github.com/user-attachments/assets/f035bb50-9a4b-416c-9bf7-8b5c7a780612" />
 Save it as Existing Dashboard
-----------------------------------------------------------------------------------------------------------------------------------------------
+
 ## View SOC Log Monitoring
 Go to the Dashboard and view the logs there all together
 
 <img width="1917" height="925" alt="SOC Monitoring" src="https://github.com/user-attachments/assets/77bd5e0d-8780-45c9-a808-4ca68e3ace10" />
 
+### Analyst Triage Notes
+- **Failed logon bursts (`4625`):** Single failures usually come from typos or cached credentials, so filtering for `failed_attempts >= 2` cuts noise before reviewing `Account_Name` and `Source_Network_Address`.
+- **Account creation (`4720`):** Check `SubjectUserName` and `_time` to confirm an authorized admin created `TargetUserName` during a planned change.
+- **Account deletion (`4726`):** Match `TargetUserName` against the `4720` event to verify test cleanup or spot someone covering their tracks.
 
 
 
