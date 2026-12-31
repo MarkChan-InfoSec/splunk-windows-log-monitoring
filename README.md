@@ -36,7 +36,7 @@ A local blue-team SIEM lab built with Splunk Enterprise on a Windows host to ing
 
 ## Data Sanitization
 Real machine names, account names, and private network details were replaced with placeholder values (`win-host-01`, `labadmin`) before committing.
---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 ## Lab Simulation
 ### Step 1: The local security log collection was turned on in Splunk
 
@@ -89,7 +89,7 @@ After clicking the serach icon, you should see the 3 eventcodes
 <img width="1917" height="925" alt="image" src="https://github.com/user-attachments/assets/c843d8a5-41d1-4b41-9e0f-190401fb5844" />
 
 ### Step 4: Build the 3 Dashboard Panels
-Panel 1 — Failed Login Bursts (4625)
+**Panel 1 — Failed Login Bursts (4625)**
 ```
 index=lab_security EventCode=4625
 | stats count as failed_attempts by Account_Name, Source_Network_Address
@@ -98,8 +98,8 @@ index=lab_security EventCode=4625
 ```
 <img width="1917" height="862" alt="image" src="https://github.com/user-attachments/assets/fe74bed9-1910-46a6-9a84-6801cde29b75" />
 Save it as New Dashboard and give it a dashboard and panel title
------------------------------------------------------------------------------------------------------------------------------------------------------
-Panel 2 — Local Account Created (4720):
+
+**Panel 2 — Local Account Created (4720):**
 ```
 index=lab_security EventCode=4720
 | table _time, host, SubjectUserName, TargetUserName
@@ -107,8 +107,8 @@ index=lab_security EventCode=4720
 ```
 <img width="1917" height="915" alt="Panel 2 Log" src="https://github.com/user-attachments/assets/a3e711ad-4995-4803-9ed3-569a1f19f440" />
 Save it as Existing dashboard
--------------------------------------------------------------------------------------------------------------------------------------------------------
-Panel 3 — Local Account Deleted (4726):
+
+**Panel 3 — Local Account Deleted (4726):**
 ```
 index=lab_security EventCode=4726
 | table _time, host, SubjectUserName, TargetUserName
@@ -116,11 +116,12 @@ index=lab_security EventCode=4726
 ```
 <img width="1917" height="927" alt="Panel 3 Log" src="https://github.com/user-attachments/assets/f035bb50-9a4b-416c-9bf7-8b5c7a780612" />
 Save it as Existing Dashboard
--------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------
 ## View SOC Log Monitoring
 Go to the Dashboard and view the logs there all together
 
 <img width="1917" height="925" alt="SOC Monitoring" src="https://github.com/user-attachments/assets/77bd5e0d-8780-45c9-a808-4ca68e3ace10" />
+
 
 
 
