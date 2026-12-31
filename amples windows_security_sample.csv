@@ -1,0 +1,5 @@
+_time,host,EventCode,Account_Name,SubjectUserName,TargetUserName,Source_Network_Address
+2026-12-31T10:15:02.000+08:00,win-host-01,4625,labtest,labadmin,labtest,127.0.0.1
+2026-12-31T10:15:04.000+08:00,win-host-01,4625,labtest,labadmin,labtest,127.0.0.1
+2026-12-31T10:16:11.000+08:00,win-host-01,4720,labuser_temp,labadmin,labuser_temp,127.0.0.1
+2026-12-31T10:16:28.000+08:00,win-host-01,4726,labuser_temp,labadmin,labuser_temp,127.0.0.1
